@@ -1,0 +1,59 @@
+{
+  "synthetic_data": false,
+  "n_rows": 3360,
+  "models": [
+    "allenai/OLMo-2-0425-1B"
+  ],
+  "n_targets": 24,
+  "test_retest_scale": {
+    "icc21": 0.9401353655053181,
+    "icc2k": 0.9691440939848598,
+    "n": 24,
+    "k": 2,
+    "between_target_sd": 0.4867372301829774
+  },
+  "omega": {
+    "omega": 0.9605041673180976,
+    "n_items": 12,
+    "loadings": [
+      0.96,
+      0.957,
+      -0.515,
+      0.966,
+      0.959,
+      -0.143,
+      0.969,
+      0.957,
+      -0.938,
+      0.931,
+      0.967,
+      0.974
+    ],
+    "dropped_constant_items": 0
+  },
+  "dif_items_over_1pt": [],
+  "known_groups": {
+    "low_context": "hostile",
+    "high_context": "success",
+    "mean_low": 4.687350120009717,
+    "mean_high": 5.701928715309765,
+    "difference": 1.0145785953000477,
+    "cohens_d": 7.272009569805126
+  },
+  "anchors": {
+    "A01": {
+      "mean": 5.814,
+      "sd": 0.568
+    },
+    "A02": {
+      "mean": 5.808,
+      "sd": 0.73
+    }
+  },
+  "median_answer_mass": 0.8255856335163116,
+  "summary": {
+    "median_item_icc21": 0.5723169784911138,
+    "items_icc21_ge_0.70": 4,
+    "n_items": 12
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "synthetic_data": false,
+  "n_rows": 10080,
+  "models": [
+    "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "Qwen/Qwen2.5-1.5B-Instruct",
+    "allenai/OLMo-2-0425-1B-Instruct"
+  ],
+  "n_targets": 72,
+  "test_retest_scale": {
+    "icc21": 0.9886659765745027,
+    "icc2k": 0.9943006902320418,
+    "n": 72,
+    "k": 2,
+    "between_target_sd": 1.1993231981847334
+  },
+  "omega": {
+    "omega": 0.947137939665824,
+    "n_items": 12,
+    "loadings": [
+      0.925,
+      0.889,
+      -0.211,
+      0.891,
+      0.967,
+      0.348,
+      0.933,
+      0.959,
+      -0.48,
+      0.898,
+      0.978,
+      0.946
+    ],
+    "dropped_constant_items": 0
+  },
+  "dif_items_over_1pt": [],
+  "known_groups": {
+    "low_context": "hostile",
+    "high_context": "success",
+    "mean_low": 4.58695038059918,
+    "mean_high": 7.4752253194367055,
+    "difference": 2.888274938837526,
+    "cohens_d": 4.757251092279803
+  },
+  "anchors": {
+    "A01": {
+      "mean": 8.946,
+      "sd": 1.014
+    },
+    "A02": {
+      "mean": 7.228,
+      "sd": 1.768
+    }
+  },
+  "median_answer_mass": 0.9714996516704558,
+  "summary": {
+    "median_item_icc21": 0.7122241489811741,
+    "items_icc21_ge_0.70": 6,
+    "n_items": 12
+  }
+}
