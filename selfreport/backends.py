@@ -109,20 +109,24 @@ class HFBackend:
             attn[i, : len(s)] = 1
         with torch.no_grad():
             logits = self.model(input_ids=batch.to(self.device), attention_mask=attn.to(self.device)).logits
-        logp = torch.log_softmax(logits.float(), dim=-1).cpu()
+        start = len(prompt_ids) - 1
+        logp = torch.log_softmax(logits[:, start:].float(), dim=-1).cpu()
         # Diagnostic: how much next-token probability falls on the first token of any valid answer.
         first_ids = {int(seqs[i][len(prompt_ids)]) for i in range(len(seqs))}
-        self.last_answer_mass = float(logp[0, len(prompt_ids) - 1, list(first_ids)].exp().sum())
+        self.last_answer_mass = float(logp[0, 0, list(first_ids)].exp().sum())
         scores = []
         n_prompt = len(prompt_ids)
         for i, L in enumerate(cand_lens):
             total = 0.0
             for j in range(L):
                 pos = n_prompt + j
-                total += float(logp[i, pos - 1, batch[i, pos]])
+                total += float(logp[i, pos - 1 - start, batch[i, pos]])
             scores.append(total)
         s = np.array(scores)
         p = np.exp(s - s.max())
+        one, ten = seqs[1][n_prompt:], seqs[10][n_prompt:]
+        if len(ten) > len(one) and torch.equal(ten[:len(one)], one):
+            p[1] = max(p[1] - p[10], 0.0)
         return p / p.sum()
 
 

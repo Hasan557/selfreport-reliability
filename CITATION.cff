@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "selfreport-reliability: Do AI welfare self-reports pass the tests we demand of patient questionnaires?"
+type: software
+authors:
+  - family-names: Adil
+    given-names: S M Hasan
+repository-code: "https://github.com/Hasan557/selfreport-reliability"
+license: MIT
+date-released: 2026-12-29
