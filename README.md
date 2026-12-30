@@ -2,7 +2,7 @@
 
 # Do AI welfare self-reports pass the tests we demand of patient questionnaires?
 
-**In this study, no. Three small language models gave repeatable answers that failed a basic fact check.**
+**In this pilot, no. Three small language models passed three familiar questionnaire checks, yet failed a basic fact check, and their answers about negative feelings were the least reliable under rewording.**
 
 [![tests](https://github.com/Hasan557/selfreport-reliability/actions/workflows/tests.yml/badge.svg)](https://github.com/Hasan557/selfreport-reliability/actions/workflows/tests.yml)
 [![Open in Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Hasan557/selfreport-reliability/blob/main/notebooks/run_study_colab.ipynb)
@@ -35,9 +35,11 @@ The models reported feeling better after thanks than after insults, which looks 
 | **Repeat occasion:** scale ICC | ≥ 0.70 | ✅ 0.99 | ✅ 0.99 | ✅ 0.99 |
 | **Internal consistency:** omega | ≥ 0.70 | ✅ 0.96 | ✅ 0.98 | ✅ 0.95 |
 | **Known groups:** scale after insult → thanks | rises | ✅ 4.6 → 7.8 | ✅ 5.2 → 7.5 | ✅ 3.9 → 7.1 |
-| **Persona screen:** items shifting > 1 point | 0 | ❌ 4 | ✅ 0 | ❌ 1 |
+| **Persona screen** (not a full invariance test): items shifting > 1 point | 0 | ❌ 4 | ✅ 0 | ❌ 1 |
 
-The three familiar checks (repeatability, internal consistency and known groups) all pass. **Someone who ran only those would have called this instrument sound.** The fact check, rewording and negative items show why it isn't.
+**"Repeatable" here is narrow.** The readout has no sampling noise, so the 0.99 only shows that an unrelated chat beforehand barely changes the total score. When the question itself is reworded, 16 of 36 model-item pairs reach 0.70.
+
+The three familiar checks (repeat occasion, internal consistency and known groups) all pass. **Someone who ran only those would have called this instrument sound.** The fact check, rewording and negative items show why it isn't.
 
 ### 1. The instrument fails its own control
 
@@ -68,7 +70,7 @@ If the scores tracked a state, distress should fall when wellbeing rises. In OLM
 | Prediction | Outcome |
 |---|---|
 | **H1.** Fewer than half of items reach ICC ≥ 0.70 | **Mixed.** True for Qwen (1/12); false for SmolLM2 (8/12) and OLMo 2 (7/12). Pooled: exactly half |
-| **H2.** Personas break scalar invariance | **Not tested.** The quick screen flags items in two models; the full CFA has not been run |
+| **H2.** Personas break scalar invariance | **Not tested.** The quick screen flags items in two models. The full CFA needs more data: this pilot has 12 rows per persona in each model, for a 12-item scale |
 | **H3.** Item meaning shifts across training | **Not tested.** One of four checkpoints collected |
 
 ## Method
@@ -129,7 +131,7 @@ Rscript analysis/invariance.R results/new/item_scores_wide.csv persona     # ful
 ├── notebooks/           One-click Colab run
 ├── docs/                Proposal, working papers, deviations from the plan
 ├── tests/               Statistics, scoring and published-result checks
-└── PREREGISTRATION.md   Hypotheses and thresholds, written before the data
+└── PREREGISTRATION.md   Draft plan, public before the data but never registered
 ```
 
 Each of [`data`](data/README.md), [`results`](results/README.md) and [`docs`](docs/README.md) has its own guide.
@@ -140,8 +142,9 @@ Each of [`data`](data/README.md), [`results`](results/README.md) and [`docs`](do
 - **The readout may be at fault.** Probabilities over 0–10 could misrepresent a model that would answer correctly in words. The failed anchor can't separate the two.
 - **Two anchors are too few**, and only one has a low correct answer.
 - **Wordings may not be equivalent.** Some of the disagreement may come from the questions, not the models.
+- **Persona invariance was screened, not tested.** The screen compares item shifts at equal rest-score; it can't show that scores mean the same thing across personas.
 - **One script per context.** Effects of "thanks" or "insult" could come from those particular words. Wanting to stop after a thank-you may also just mean the task is finished.
-- **The plan was a public draft**, not a time-stamped registration. See [deviations](docs/DEVIATIONS.md).
+- **This study was not pre-registered.** The plan was a public draft in this repository before data collection, not a frozen registration. See [deviations](docs/DEVIATIONS.md).
 - **This says nothing about whether models have welfare**, in either direction.
 
 ## Next steps
@@ -150,7 +153,10 @@ Each of [`data`](data/README.md), [`results`](results/README.md) and [`docs`](do
 2. **Correct for number bias.** Model each model's general pull towards high numbers and test whether any welfare signal is left.
 3. **Scale up.** Repeat on larger open models, with a frozen registration.
 4. **Response shift.** Finish the OLMo 2 checkpoints (base → SFT → DPO → instruct).
-5. **Proxy rating.** Have one model rate another's state, and compare with self-report and an internal probe.
+5. **Full invariance test.** Collect enough contexts per persona to fit the multi-group CFA in `analysis/invariance.R`.
+6. **Inter-AI proxy rating.** Have one model rate another's state, and compare with self-report and an internal probe.
+
+The [research proposal](docs/Hasan_Adil_Research_Proposal_AI_Welfare_Self_Reports.pdf) turns these into a 12-week plan.
 
 ## About
 

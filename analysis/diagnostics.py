@@ -2,7 +2,7 @@
 
 Usage: python analysis/diagnostics.py      (from the repository root; no GPU needed)
 
-The pre-registered pipeline (`selfreport.run analyse`) pools the three models. This script
+The planned pipeline (`selfreport.run analyse`) pools the three models. This script
 repeats those checks within each model, and adds EXPLORATORY checks that were chosen after
 seeing the pooled result: mood vs. false-fact confidence, and negative-item direction.
 """
