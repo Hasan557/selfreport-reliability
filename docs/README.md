@@ -1,6 +1,6 @@
 # Documents
 
-Unpublished and not peer reviewed. All were written before the study results.
+Unpublished and not peer reviewed. The working papers were written before the study results. The research proposal was updated on 30 December 2026 to report the pilot and change the design in response; the earlier version is in the git history.
 
 | Document | Question |
 |---|---|
